@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Yorumlar | KAŞ YACHTING - Misafir Deneyimleri</title>
+<meta name="description" content="KAŞ YACHTING misafirlerinin deneyimleri ve yorumları. Kaş tekne turu değerlendirmeleri."/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    "navy": "#000917", "navy-mid": "#0d2137",
+                    "ocean": "#006b5f", "ocean-light": "#79f7e3",
+                    "coral": "#e75a3a", "sand": "#fef9f2", "sand-dark": "#f2ede6",
+                    "text-main": "#1d1c17", "text-muted": "#44474d", "border-soft": "#c4c6cd",
+                },
+                fontFamily: { "display": ["Bebas Neue", "sans-serif"], "body": ["Plus Jakarta Sans", "sans-serif"] },
+            }
+        }
+    }
+</script>
+<style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    #mobile-menu { transition: max-height 0.3s ease, opacity 0.3s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 400px; opacity: 1; }
+    .main-content { padding-bottom: 72px; }
+    @media (min-width: 768px) { .main-content { padding-bottom: 0; } }
+    .section-py { padding-top: 80px; padding-bottom: 80px; }
+    @media (min-width: 768px) { .section-py { padding-top: 120px; padding-bottom: 120px; } }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; font-size: 24px; }
+    .icon-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    @keyframes wa-pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); } 70% { box-shadow: 0 0 0 14px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+    .wa-btn { animation: wa-pulse 2.5s ease infinite; }
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .review-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,9,23,0.08); }
+    .review-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+</style>
+</head>
+<body class="bg-sand text-text-main min-h-screen flex flex-col">
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 w-full z-50 bg-sand/95 backdrop-blur-md border-b border-gray-200" style="height:72px;">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-between h-full">
+        <a href="index.html" class="font-display text-2xl tracking-widest text-navy uppercase hover:text-ocean transition-colors" style="font-family:'Bebas Neue',sans-serif;">KAŞ YACHTING</a>
+        <div class="hidden md:flex items-center gap-7">
+            <a href="index.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Home</a>
+            <a href="tours.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Tours</a>
+            <a href="our_boat.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Our Boat</a>
+            <a href="gallery.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Gallery</a>
+            <a href="pricing.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Pricing</a>
+            <a href="reviews.html" class="text-sm font-bold uppercase tracking-widest text-ocean border-b-2 border-ocean pb-0.5">Reviews</a>
+            <a href="contact.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Contact</a>
+        </div>
+        <div class="hidden md:flex items-center gap-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-text-muted">EN/TR/DE</span>
+            <a href="https://wa.me/905551234567" target="_blank" class="bg-coral text-white px-5 py-2.5 text-xs font-bold uppercase tracking-widest hover:bg-opacity-90 transition-all hover:scale-105 rounded-sm shadow-sm">WhatsApp</a>
+        </div>
+        <button id="menu-toggle" class="md:hidden p-2 text-navy focus:outline-none" aria-label="Menü">
+            <span id="hamburger-icon" class="material-symbols-outlined text-2xl">menu</span>
+        </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden bg-sand border-t border-gray-100">
+        <div class="px-5 py-4 flex flex-col gap-1">
+            <a href="index.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Home</a>
+            <a href="tours.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Tours</a>
+            <a href="our_boat.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Our Boat</a>
+            <a href="gallery.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Gallery</a>
+            <a href="pricing.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Pricing</a>
+            <a href="reviews.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-ocean border-b border-gray-100">Reviews</a>
+            <a href="contact.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Contact</a>
+            <a href="https://wa.me/905551234567" target="_blank" class="mt-3 bg-coral text-white py-3 text-center text-sm font-bold uppercase tracking-widest rounded-sm">WhatsApp ile Rezervasyon Yap</a>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow flex flex-col main-content">
+
+    <!-- Hero -->
+    <header class="bg-navy py-20 md:py-28 px-5 md:px-10 text-center">
+        <div class="flex justify-center gap-1 mb-6">
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-2xl">star</span>
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-2xl">star</span>
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-2xl">star</span>
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-2xl">star</span>
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-2xl">star</span>
+        </div>
+        <h1 class="font-display text-white uppercase mb-4" style="font-family:'Bebas Neue',sans-serif; font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1.05;">MİSAFİR YORUMLARI</h1>
+        <p class="text-white/70 text-base md:text-lg max-w-xl mx-auto">200'den fazla mutlu misafirimizin deneyimlerini okuyun.</p>
+        <div class="flex items-center justify-center gap-6 mt-8">
+            <div class="text-center">
+                <div class="font-display text-4xl text-white" style="font-family:'Bebas Neue',sans-serif;">4.9</div>
+                <div class="text-xs text-white/50 uppercase tracking-widest">Ortalama Puan</div>
+            </div>
+            <div class="w-px h-12 bg-white/20"></div>
+            <div class="text-center">
+                <div class="font-display text-4xl text-white" style="font-family:'Bebas Neue',sans-serif;">200+</div>
+                <div class="text-xs text-white/50 uppercase tracking-widest">Mutlu Misafir</div>
+            </div>
+            <div class="w-px h-12 bg-white/20"></div>
+            <div class="text-center">
+                <div class="font-display text-4xl text-white" style="font-family:'Bebas Neue',sans-serif;">%98</div>
+                <div class="text-xs text-white/50 uppercase tracking-widest">Tekrar Tercih</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Review -->
+    <section class="bg-white py-16 px-5 md:px-10 text-center border-b border-gray-100">
+        <span class="material-symbols-outlined icon-filled text-gray-200 text-5xl mb-4 block">format_quote</span>
+        <blockquote class="font-display text-2xl md:text-4xl text-navy max-w-3xl mx-auto uppercase leading-tight mb-6 fade-in" style="font-family:'Bebas Neue',sans-serif;">
+            "Hayatımın en güzel günüydü. Kaptan çok ilgiliydi ve rotayı tamamen bize bıraktı."
+        </blockquote>
+        <div class="flex items-center justify-center gap-3">
+            <div class="w-10 h-px bg-navy opacity-30"></div>
+            <p class="text-xs font-bold uppercase tracking-widest text-text-muted">Ayşe & Burak • Temmuz 2024 • Kekova Turu</p>
+            <div class="w-10 h-px bg-navy opacity-30"></div>
+        </div>
+        <div class="flex justify-center gap-1 mt-3">
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-lg">star</span>
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-lg">star</span>
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-lg">star</span>
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-lg">star</span>
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-lg">star</span>
+        </div>
+    </section>
+
+    <!-- Reviews Grid -->
+    <section class="section-py px-5 md:px-10 max-w-7xl mx-auto w-full">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+            <div class="fade-in review-card bg-white border border-gray-100 rounded-xl p-6">
+                <div class="flex gap-1 mb-4">
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                </div>
+                <p class="text-text-muted text-sm leading-relaxed mb-5 italic">"Muhteşem bir deneyimdi! Kaptan çok profesyoneldi. Kekova'da dalış yaptık, Tersane Koyu'nda yüzdük. Her şey mükemmeldi. Kesinlikle tavsiye ederim."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-ocean/10 rounded-full flex items-center justify-center">
+                        <span class="text-sm font-bold text-ocean">MK</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-navy">Mehmet K.</p>
+                        <p class="text-xs text-text-muted">Ağustos 2024 • Kekova Turu</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in review-card bg-white border border-gray-100 rounded-xl p-6">
+                <div class="flex gap-1 mb-4">
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                </div>
+                <p class="text-text-muted text-sm leading-relaxed mb-5 italic">"Balayımız için tercih ettik. Gün batımı turu harika bir deneyimdi. Tekne çok temiz ve bakımlıydı. Şarap ve meyve servisini de çok beğendik!"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-coral/10 rounded-full flex items-center justify-center">
+                        <span class="text-sm font-bold text-coral">ZA</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-navy">Zeynep & Ali</p>
+                        <p class="text-xs text-text-muted">Temmuz 2024 • Gün Batımı Turu</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in review-card bg-white border border-gray-100 rounded-xl p-6">
+                <div class="flex gap-1 mb-4">
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                </div>
+                <p class="text-text-muted text-sm leading-relaxed mb-5 italic">"We booked a full-day Kekova tour and it exceeded all expectations. The captain was knowledgeable and the lunch was delicious. Highly recommended!"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-navy/10 rounded-full flex items-center justify-center">
+                        <span class="text-sm font-bold text-navy">SM</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-navy">Sarah M.</p>
+                        <p class="text-xs text-text-muted">June 2024 • Full Day Tour</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in review-card bg-white border border-gray-100 rounded-xl p-6">
+                <div class="flex gap-1 mb-4">
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                </div>
+                <p class="text-text-muted text-sm leading-relaxed mb-5 italic">"Mavi Mağara gerçekten büyüleyiciydi! Daha önce görmediğimiz koyları gezdik. Kaptanın bilgisi ve misafirperverliği harikaydı. Teşekkürler!"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-ocean/10 rounded-full flex items-center justify-center">
+                        <span class="text-sm font-bold text-ocean">FD</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-navy">Fatma D.</p>
+                        <p class="text-xs text-text-muted">Eylül 2024 • Mavi Mağara Turu</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in review-card bg-white border border-gray-100 rounded-xl p-6">
+                <div class="flex gap-1 mb-4">
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                </div>
+                <p class="text-text-muted text-sm leading-relaxed mb-5 italic">"Das Boot ist sehr komfortabel und sauber. Der Kapitän hat uns zu den schönsten Buchten geführt. Wir haben die Tour sehr genossen. Absolut empfehlenswert!"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-coral/10 rounded-full flex items-center justify-center">
+                        <span class="text-sm font-bold text-coral">HM</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-navy">Hans M.</p>
+                        <p class="text-xs text-text-muted">August 2024 • Kekova Tour</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in review-card bg-white border border-gray-100 rounded-xl p-6">
+                <div class="flex gap-1 mb-4">
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-base">star</span>
+                </div>
+                <p class="text-text-muted text-sm leading-relaxed mb-5 italic">"Ailemizle gittiğimiz bu tur unutulmazdı. Çocuklar çok eğlendi, öğle yemeği harikaydı. Bir dahaki Kaş tatilimizde kesinlikle tekrar geleceğiz."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-navy/10 rounded-full flex items-center justify-center">
+                        <span class="text-sm font-bold text-navy">CY</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-navy">Cem & Yasemin Y.</p>
+                        <p class="text-xs text-text-muted">Temmuz 2024 • Tam Gün Tur</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CTA to review platforms -->
+        <div class="mt-14 text-center fade-in">
+            <p class="text-text-muted text-sm mb-5">Daha fazla yorum okumak için:</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="#" class="inline-flex items-center gap-2 border border-gray-200 bg-white px-5 py-3 rounded-xl text-sm font-bold text-text-main hover:border-ocean hover:text-ocean transition-colors">
+                    <span class="material-symbols-outlined icon-filled text-yellow-500 text-lg">star</span>
+                    Google Reviews
+                </a>
+                <a href="#" class="inline-flex items-center gap-2 border border-gray-200 bg-white px-5 py-3 rounded-xl text-sm font-bold text-text-main hover:border-ocean hover:text-ocean transition-colors">
+                    <span class="material-symbols-outlined icon-filled text-green-600 text-lg">eco</span>
+                    TripAdvisor
+                </a>
+                <a href="#" class="inline-flex items-center gap-2 border border-gray-200 bg-white px-5 py-3 rounded-xl text-sm font-bold text-text-main hover:border-ocean hover:text-ocean transition-colors">
+                    <span class="material-symbols-outlined icon-filled text-blue-500 text-lg">facebook</span>
+                    Facebook
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-navy section-py px-5 md:px-10 text-center">
+        <h2 class="font-display text-4xl md:text-5xl text-white uppercase mb-4 fade-in" style="font-family:'Bebas Neue',sans-serif;">Sıradaki Mutlu Misafir Siz Olun</h2>
+        <p class="text-white/70 text-base max-w-xl mx-auto mb-8 fade-in">WhatsApp üzerinden rezervasyon yapın, Kaş'ın turkuaz sularında unutulmaz bir gün geçirin.</p>
+        <a href="https://wa.me/905551234567" target="_blank"
+           class="inline-flex items-center gap-2 bg-[#25D366] text-white px-8 py-4 text-sm font-bold uppercase tracking-widest rounded-sm hover:bg-opacity-90 transition-all hover:scale-105 shadow-lg fade-in">
+            WhatsApp ile Rezervasyon
+        </a>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-navy/95 text-white py-12 pb-24 md:pb-12">
+    <div class="max-w-7xl mx-auto px-5 md:px-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <div>
+                <div class="font-display text-2xl tracking-widest uppercase mb-3" style="font-family:'Bebas Neue',sans-serif;">KAŞ YACHTING</div>
+                <p class="text-white/50 text-sm leading-relaxed">Kaş Marina'dan kalkışla Akdeniz'in eşsiz koylarını keşfedin.</p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-white/50 mb-4">Sayfalar</h4>
+                <div class="flex flex-col gap-2">
+                    <a href="tours.html" class="text-sm text-white/70 hover:text-white transition-colors">Turlarımız</a>
+                    <a href="our_boat.html" class="text-sm text-white/70 hover:text-white transition-colors">Teknemiz</a>
+                    <a href="pricing.html" class="text-sm text-white/70 hover:text-white transition-colors">Fiyatlar</a>
+                    <a href="contact.html" class="text-sm text-white/70 hover:text-white transition-colors">İletişim</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-white/50 mb-4">Yasal</h4>
+                <div class="flex flex-col gap-2">
+                    <a href="#" class="text-sm text-white/70 hover:text-white transition-colors">Gizlilik Politikası</a>
+                    <a href="#" class="text-sm text-white/70 hover:text-white transition-colors">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10 pt-6 text-center text-xs text-white/30 uppercase tracking-widest">
+            © 2024 KAŞ YACHTING. Luxury Mediterranean Charters.
+        </div>
+    </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="fixed bottom-0 w-full z-50 flex md:hidden bg-white border-t border-gray-200 shadow-lg" style="height:64px;">
+    <a href="tel:+905551234567" class="flex flex-1 items-center justify-center gap-1 text-text-muted hover:text-navy transition-colors flex-col py-2">
+        <span class="material-symbols-outlined text-xl">call</span>
+        <span class="font-bold uppercase tracking-wider" style="font-size:10px;">Ara</span>
+    </a>
+    <a href="https://wa.me/905551234567" target="_blank" class="flex flex-1 items-center justify-center gap-1 bg-[#25D366] text-white flex-col py-2">
+        <span class="material-symbols-outlined icon-filled text-xl">chat</span>
+        <span class="font-bold uppercase tracking-wider" style="font-size:10px;">WhatsApp</span>
+    </a>
+</nav>
+
+<a href="https://wa.me/905551234567" target="_blank"
+   class="wa-btn hidden md:flex fixed bottom-8 right-8 z-50 items-center justify-center w-16 h-16 bg-[#25D366] text-white rounded-full shadow-xl hover:scale-110 transition-transform">
+    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        hamburgerIcon.textContent = mobileMenu.classList.contains('open') ? 'close' : 'menu';
+    });
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    fadeEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

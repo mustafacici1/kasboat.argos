@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Argos Kaş | Özel Tekne Deneyimi - Kaş Yachting</title>
+<meta name="description" content="Kaş'ın kristal mavi sularında özel tekne turları. Kekova, Mavi Mağara ve daha fazlası. %100 özel, paylaşımsız turlar."/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    "navy": "#000917",
+                    "navy-mid": "#0d2137",
+                    "ocean": "#006b5f",
+                    "ocean-light": "#79f7e3",
+                    "coral": "#e75a3a",
+                    "sand": "#fef9f2",
+                    "sand-dark": "#f2ede6",
+                    "text-main": "#1d1c17",
+                    "text-muted": "#44474d",
+                    "border-soft": "#c4c6cd",
+                },
+                fontFamily: {
+                    "display": ["Bebas Neue", "sans-serif"],
+                    "body": ["Plus Jakarta Sans", "sans-serif"],
+                },
+            }
+        }
+    }
+</script>
+<style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-display { font-family: 'Bebas Neue', sans-serif; }
+
+    /* Hero gradient overlay */
+    .hero-overlay {
+        background: linear-gradient(
+            to bottom,
+            rgba(0,9,23,0.15) 0%,
+            rgba(0,9,23,0.35) 50%,
+            rgba(0,9,23,0.6) 100%
+        );
+    }
+
+    /* Smooth mobile menu */
+    #mobile-menu {
+        transition: max-height 0.3s ease, opacity 0.3s ease;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+    }
+    #mobile-menu.open {
+        max-height: 400px;
+        opacity: 1;
+    }
+
+    /* Card hover */
+    .tour-card:hover .tour-img { transform: scale(1.05); }
+
+    /* WhatsApp pulse */
+    @keyframes wa-pulse {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+    }
+    .wa-btn { animation: wa-pulse 2.5s ease infinite; }
+
+    /* Scroll fade-in */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* Section spacing */
+    .section-py { padding-top: 80px; padding-bottom: 80px; }
+    @media (min-width: 768px) {
+        .section-py { padding-top: 120px; padding-bottom: 120px; }
+    }
+
+    /* Mobile bottom bar clearance */
+    .main-content { padding-bottom: 72px; }
+    @media (min-width: 768px) { .main-content { padding-bottom: 0; } }
+
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        font-size: 24px;
+    }
+    .icon-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="bg-sand text-text-main min-h-screen flex flex-col">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="sticky top-0 w-full z-50 bg-sand/95 backdrop-blur-md border-b border-gray-200" id="navbar">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-between h-18" style="height:72px;">
+        <!-- Logo -->
+        <a href="index.html" class="font-display text-2xl tracking-widest text-navy uppercase hover:text-ocean transition-colors">
+            KAŞ YACHTING
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-7">
+            <a href="index.html" class="text-sm font-bold uppercase tracking-widest text-ocean border-b-2 border-ocean pb-0.5 transition-colors">Home</a>
+            <a href="tours.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Tours</a>
+            <a href="our_boat.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Our Boat</a>
+            <a href="gallery.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Gallery</a>
+            <a href="pricing.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Pricing</a>
+            <a href="reviews.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Reviews</a>
+            <a href="contact.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Contact</a>
+        </div>
+
+        <!-- Desktop CTA -->
+        <div class="hidden md:flex items-center gap-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-text-muted">EN/TR/DE</span>
+            <a href="https://wa.me/905551234567" target="_blank"
+               class="bg-coral text-white px-5 py-2.5 text-xs font-bold uppercase tracking-widest hover:bg-opacity-90 transition-all hover:scale-105 rounded-sm shadow-sm">
+                WhatsApp
+            </a>
+        </div>
+
+        <!-- Hamburger -->
+        <button id="menu-toggle" class="md:hidden p-2 text-navy focus:outline-none" aria-label="Menü">
+            <span id="hamburger-icon" class="material-symbols-outlined text-2xl">menu</span>
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden bg-sand border-t border-gray-100">
+        <div class="px-5 py-4 flex flex-col gap-1">
+            <a href="index.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-ocean border-b border-gray-100">Home</a>
+            <a href="tours.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Tours</a>
+            <a href="our_boat.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Our Boat</a>
+            <a href="gallery.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Gallery</a>
+            <a href="pricing.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Pricing</a>
+            <a href="reviews.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Reviews</a>
+            <a href="contact.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Contact</a>
+            <a href="https://wa.me/905551234567" target="_blank"
+               class="mt-3 bg-coral text-white py-3 text-center text-sm font-bold uppercase tracking-widest rounded-sm">
+                WhatsApp ile Rezervasyon Yap
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="flex-grow flex flex-col main-content">
+
+    <!-- ===== HERO ===== -->
+    <section class="relative w-full overflow-hidden" style="min-height: min(100svh, 700px); max-height: 900px;">
+        <!-- Background image - multiple fallback options -->
+        <div class="absolute inset-0 z-0">
+            <img
+                src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1600&auto=format&fit=crop&q=80"
+                onerror="this.src='https://picsum.photos/seed/yacht/1600/900'"
+                alt="Kaş'ın turkuaz sularında lüks tekne"
+                class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 flex flex-col items-center justify-center text-center px-5 md:px-16 h-full" style="min-height: min(100svh, 700px); max-height: 900px;">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 text-white/90 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-6 fade-in">
+                <span class="w-2 h-2 bg-ocean-light rounded-full inline-block animate-pulse"></span>
+                Kaş Marina'dan Her Gün Hareket
+            </div>
+
+            <!-- Headline -->
+            <h1 class="font-display text-white uppercase drop-shadow-lg mb-4 fade-in"
+                style="font-size: clamp(2.5rem, 8vw, 6rem); line-height: 1.05; letter-spacing: 0.03em;">
+                KAŞ'IN EN ÖZEL<br/>TEKNE DENEYİMİ
+            </h1>
+
+            <!-- Subtext -->
+            <p class="text-white/85 text-base md:text-xl font-medium max-w-xl mb-10 drop-shadow fade-in" style="line-height: 1.6;">
+                Sadece sizin grubunuz. Sadece sizin gününüz.<br/>
+                <span class="text-ocean-light font-semibold">%100 Özel — Paylaşımsız Tur Garantisi.</span>
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 w-full max-w-sm sm:max-w-none sm:w-auto fade-in">
+                <a href="https://wa.me/905551234567" target="_blank"
+                   class="bg-coral text-white px-8 py-4 text-sm font-bold uppercase tracking-widest hover:bg-opacity-90 transition-all hover:scale-105 rounded-sm shadow-lg text-center">
+                    WhatsApp ile Rezervasyon
+                </a>
+                <a href="tours.html"
+                   class="border-2 border-white/70 text-white px-8 py-4 text-sm font-bold uppercase tracking-widest hover:bg-white hover:text-navy transition-all rounded-sm backdrop-blur-sm text-center">
+                    Turları Keşfet
+                </a>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="flex flex-wrap justify-center gap-8 mt-12 text-white/80 fade-in">
+                <div class="text-center">
+                    <div class="font-display text-4xl text-white">200+</div>
+                    <div class="text-xs uppercase tracking-widest mt-1">Mutlu Misafir</div>
+                </div>
+                <div class="w-px bg-white/20 hidden sm:block"></div>
+                <div class="text-center">
+                    <div class="font-display text-4xl text-white">4.9★</div>
+                    <div class="text-xs uppercase tracking-widest mt-1">Ortalama Puan</div>
+                </div>
+                <div class="w-px bg-white/20 hidden sm:block"></div>
+                <div class="text-center">
+                    <div class="font-display text-4xl text-white">5+</div>
+                    <div class="text-xs uppercase tracking-widest mt-1">Yıllık Deneyim</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden md:block">
+            <div class="flex flex-col items-center gap-2 text-white/50 text-xs uppercase tracking-widest">
+                <span>Keşfet</span>
+                <div class="w-px h-8 bg-white/30 animate-bounce" style="animation-duration:1.5s"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TRUST STRIP ===== -->
+    <section class="bg-navy py-5 border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-5 md:px-10">
+            <div class="flex flex-wrap justify-center gap-6 md:gap-12 items-center text-center">
+                <div class="flex items-center gap-2 text-white/80">
+                    <span class="material-symbols-outlined icon-filled text-coral text-xl">block</span>
+                    <span class="text-xs font-bold uppercase tracking-widest">Paylaşımlı Tur Yok</span>
+                </div>
+                <div class="flex items-center gap-2 text-white/80">
+                    <span class="material-symbols-outlined icon-filled text-ocean-light text-xl">check_circle</span>
+                    <span class="text-xs font-bold uppercase tracking-widest">%100 Özel</span>
+                </div>
+                <div class="flex items-center gap-2 text-white/80">
+                    <span class="material-symbols-outlined text-ocean-light text-xl">calendar_today</span>
+                    <span class="text-xs font-bold uppercase tracking-widest">Her Gün Hareket</span>
+                </div>
+                <div class="flex items-center gap-2 text-white/80">
+                    <span class="material-symbols-outlined icon-filled text-ocean-light text-xl">anchor</span>
+                    <span class="text-xs font-bold uppercase tracking-widest">Kaş Marina</span>
+                </div>
+                <div class="flex items-center gap-2 text-white/80">
+                    <span class="material-symbols-outlined icon-filled text-yellow-400 text-xl">star</span>
+                    <span class="text-xs font-bold uppercase tracking-widest">4.9 / 5 Puan</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHY PRIVATE ===== -->
+    <section class="section-py px-5 md:px-10 max-w-7xl mx-auto w-full">
+        <div class="text-center mb-14 fade-in">
+            <span class="text-xs font-bold uppercase tracking-widest text-ocean mb-3 block">Neden Bizi Seçin</span>
+            <h2 class="font-display text-4xl md:text-5xl text-navy uppercase">Neden Özel Tur?</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="fade-in bg-white border border-gray-100 rounded-lg p-8 flex flex-col items-center text-center group hover:border-ocean hover:shadow-md transition-all duration-300">
+                <div class="w-14 h-14 bg-coral/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-coral/20 transition-colors">
+                    <span class="material-symbols-outlined text-coral text-2xl">group</span>
+                </div>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-navy mb-3">Sadece Sizin Grubunuz</h3>
+                <p class="text-sm text-text-muted leading-relaxed">Yabancı kimse yok. Sevdiklerinizle baş başa, rahat ve huzurlu bir gün geçirin.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="fade-in bg-white border border-gray-100 rounded-lg p-8 flex flex-col items-center text-center group hover:border-ocean hover:shadow-md transition-all duration-300">
+                <div class="w-14 h-14 bg-ocean/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-ocean/20 transition-colors">
+                    <span class="material-symbols-outlined text-ocean text-2xl">explore</span>
+                </div>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-navy mb-3">Siz Seçin Güzergahı</h3>
+                <p class="text-sm text-text-muted leading-relaxed">Sabit bir rotaya bağlı kalmayın. Kaptanımızla birlikte o günkü rüzgara göre rotanızı çizin.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="fade-in bg-white border border-gray-100 rounded-lg p-8 flex flex-col items-center text-center group hover:border-ocean hover:shadow-md transition-all duration-300">
+                <div class="w-14 h-14 bg-navy/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-navy/20 transition-colors">
+                    <span class="material-symbols-outlined text-navy text-2xl">schedule</span>
+                </div>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-navy mb-3">Kendi Programınız</h3>
+                <p class="text-sm text-text-muted leading-relaxed">İstediğiniz koyda istediğiniz kadar kalın. Acele yok, telaş yok.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURED TOURS ===== -->
+    <section class="bg-sand-dark section-py">
+        <div class="max-w-7xl mx-auto px-5 md:px-10 w-full">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-3 fade-in">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-ocean mb-2 block">Rotalarımız</span>
+                    <h2 class="font-display text-4xl md:text-5xl text-navy uppercase">Öne Çıkan Rotalar</h2>
+                </div>
+                <a href="tours.html" class="text-xs font-bold uppercase tracking-widest text-navy border-b border-navy hover:text-ocean hover:border-ocean transition-colors pb-0.5 whitespace-nowrap">
+                    Tümünü Gör →
+                </a>
+            </div>
+
+            <!-- Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <!-- Tour 1 - Large -->
+                <div class="tour-card md:col-span-7 relative overflow-hidden rounded-lg bg-navy cursor-pointer group" style="min-height: 420px;">
+                    <img
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtVgynPpiujORTXUtY3KNmRZ-rJzbP9Vl61WLUKoV3zmuYQ-eHD66nJs1qgBycIQkaNnPWxGwDil4SU7zJBOqdBaErUGlJLi6t0ppevl3AXK40Q2s8iEVcdyJc74XCmKJNARkk9t6nue0seYUFKedIZWu1pISlnaMFcNLrYzO1VB_3v4U5NPjzFD1G28LaT_Oa-ToEUXP8tC8DetMPBWaUb_bwx5DOO4ChX528Smzvs4_xmbBQigxjWDy8RE6Lg9i3tKwl_auPoQ"
+                        onerror="this.src='https://picsum.photos/seed/kekova/800/500'"
+                        alt="Kekova Batık Şehir Turu"
+                        class="tour-img absolute inset-0 w-full h-full object-cover opacity-75 transition-transform duration-700"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-6 md:p-8 w-full">
+                        <span class="inline-block bg-coral text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">En Popüler</span>
+                        <h3 class="font-display text-3xl md:text-4xl text-white mb-2 uppercase">Kekova & Batık Şehir Turu</h3>
+                        <p class="text-white/70 text-sm mb-5 max-w-md leading-relaxed">Tarih ve doğanın iç içe geçtiği eşsiz bir rota. Akvaryum Koyu, Tersane Koyu ve Korsan Mağarası.</p>
+                        <a href="tours.html" class="inline-flex items-center gap-2 border border-white text-white text-xs font-bold uppercase tracking-widest px-5 py-2.5 hover:bg-white hover:text-navy transition-colors rounded-sm">
+                            İncele <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right column -->
+                <div class="md:col-span-5 flex flex-col gap-4">
+                    <!-- Tour 2 -->
+                    <div class="tour-card relative overflow-hidden rounded-lg bg-navy cursor-pointer group flex-1" style="min-height: 200px;">
+                        <img
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoADNHJV_16ED63khus3QmYwJJF4hFsSeMOaw8ZtRcEEuaVbdqxx9mjFkaTGiiYQTWskbwq3nDbLCkozCxvUDq1RPaZolw5BxYTMr8Fv36yUg06r32lNt0p2OU-yRLn23DLAn4huYd69Kl2LSyJSbdFreYeZetJom9sSgIe92yJauCMet5kKAxM2rx0YrfLwnje_OiJIIXCfL2atuw_FW0sqTkf8B7V0nme7FR_TD-66FII8kIh1zQv6YtGAHeIiXo9C4liTw_pA"
+                            onerror="this.src='https://picsum.photos/seed/bluecave/600/300'"
+                            alt="Mavi Mağara Turu"
+                            class="tour-img absolute inset-0 w-full h-full object-cover opacity-75 transition-transform duration-700"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-5 w-full">
+                            <h3 class="font-display text-2xl text-white uppercase mb-1">Mavi Mağara & Kaputaş</h3>
+                            <a href="tours.html" class="inline-flex items-center gap-1 text-ocean-light text-xs font-bold uppercase tracking-widest group-hover:gap-2 transition-all">
+                                Keşfet <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Tour 3 -->
+                    <div class="tour-card relative overflow-hidden rounded-lg bg-navy cursor-pointer group flex-1" style="min-height: 200px;">
+                        <img
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7zks9GPG-eEHRnvoDI2_PG_TLEeAHOaVfZkmz_9OU4X3SStvfg0sezZlIjdUSUb-DBFma0TolrVv0n-c9AxiaZ17FjkdAOSFqnGd1fw8RyvOmrMSNZApnMKQv2xyAwdmOrp4bSksxdM6xcqfZGoR81QTPGpx-qRFYHvIoncVEHEaVLO_rK6B_KMyI-97M_t5PKjDx8T5OLSfZt9sZzCFH-AZoCJWKJeA1MNQReXv57RERKzButCUsejvLNJ2tzEpo8C4WlMQIaw"
+                            onerror="this.src='https://picsum.photos/seed/sunset/600/300'"
+                            alt="Gün Batımı Turu"
+                            class="tour-img absolute inset-0 w-full h-full object-cover opacity-75 transition-transform duration-700"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-5 w-full">
+                            <h3 class="font-display text-2xl text-white uppercase mb-1">Gün Batımı Turu</h3>
+                            <a href="tours.html" class="inline-flex items-center gap-1 text-orange-300 text-xs font-bold uppercase tracking-widest group-hover:gap-2 transition-all">
+                                Keşfet <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIAL ===== -->
+    <section class="section-py px-5 md:px-10 bg-white flex flex-col items-center text-center">
+        <span class="material-symbols-outlined icon-filled text-border-soft mb-6" style="font-size:48px;">format_quote</span>
+        <blockquote class="font-display text-3xl md:text-5xl lg:text-6xl text-navy max-w-4xl mx-auto leading-tight mb-8 fade-in uppercase">
+            "Hayatımın en güzel günüydü. Kaptan çok ilgiliydi ve rotayı tamamen bize bıraktı."
+        </blockquote>
+        <div class="flex items-center gap-3 fade-in">
+            <div class="w-10 h-px bg-navy"></div>
+            <p class="text-xs font-bold uppercase tracking-widest text-text-muted">Ayşe & Burak • Temmuz 2024</p>
+            <div class="w-10 h-px bg-navy"></div>
+        </div>
+        <div class="flex gap-1 mt-4">
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-xl">star</span>
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-xl">star</span>
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-xl">star</span>
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-xl">star</span>
+            <span class="material-symbols-outlined icon-filled text-yellow-400 text-xl">star</span>
+        </div>
+        <a href="reviews.html" class="mt-6 text-xs font-bold uppercase tracking-widest text-ocean border-b border-ocean pb-0.5 hover:text-navy hover:border-navy transition-colors">
+            Tüm Yorumları Gör →
+        </a>
+    </section>
+
+    <!-- ===== CTA BANNER ===== -->
+    <section class="bg-navy section-py px-5 md:px-10 flex flex-col items-center text-center">
+        <h2 class="font-display text-4xl md:text-6xl text-white uppercase mb-4 fade-in">Rezervasyonunuzu Yapın</h2>
+        <p class="text-white/70 text-base md:text-lg max-w-xl mb-8 fade-in">Kaş Marina'dan her sabah hareket ediyoruz. Hemen WhatsApp üzerinden müsaitlik durumunu öğrenin.</p>
+        <div class="flex flex-col sm:flex-row gap-3 w-full max-w-xs sm:max-w-none sm:w-auto fade-in">
+            <a href="https://wa.me/905551234567" target="_blank"
+               class="bg-[#25D366] text-white px-8 py-4 text-sm font-bold uppercase tracking-widest hover:bg-opacity-90 transition-all hover:scale-105 rounded-sm shadow-lg text-center flex items-center justify-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                WhatsApp ile Ulaşın
+            </a>
+            <a href="pricing.html"
+               class="border-2 border-white/40 text-white px-8 py-4 text-sm font-bold uppercase tracking-widest hover:bg-white/10 transition-all rounded-sm text-center">
+                Fiyatları Gör
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-navy/95 text-white py-12 md:py-16 pb-24 md:pb-16">
+    <div class="max-w-7xl mx-auto px-5 md:px-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-8">
+            <div>
+                <div class="font-display text-2xl tracking-widest uppercase mb-3">KAŞ YACHTING</div>
+                <p class="text-white/50 text-sm leading-relaxed">Kaş Marina'dan kalkışla Akdeniz'in eşsiz koylarını keşfedin.</p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-white/50 mb-4">Bağlantılar</h4>
+                <div class="flex flex-col gap-2">
+                    <a href="tours.html" class="text-sm text-white/70 hover:text-white transition-colors">Turlarımız</a>
+                    <a href="our_boat.html" class="text-sm text-white/70 hover:text-white transition-colors">Teknemiz</a>
+                    <a href="pricing.html" class="text-sm text-white/70 hover:text-white transition-colors">Fiyatlar</a>
+                    <a href="contact.html" class="text-sm text-white/70 hover:text-white transition-colors">İletişim</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-white/50 mb-4">Yasal</h4>
+                <div class="flex flex-col gap-2">
+                    <a href="#" class="text-sm text-white/70 hover:text-white transition-colors">Gizlilik Politikası</a>
+                    <a href="#" class="text-sm text-white/70 hover:text-white transition-colors">Kullanım Şartları</a>
+                    <a href="#" class="text-sm text-white/70 hover:text-white transition-colors">SSS</a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10 pt-6 text-center text-xs text-white/30 uppercase tracking-widest">
+            © 2024 KAŞ YACHTING. Luxury Mediterranean Charters.
+        </div>
+    </div>
+</footer>
+
+<!-- ===== MOBILE BOTTOM NAV ===== -->
+<nav class="fixed bottom-0 w-full z-50 flex md:hidden bg-white border-t border-gray-200 shadow-lg" style="height:64px;">
+    <a href="tel:+905551234567"
+       class="flex flex-1 items-center justify-center gap-1.5 text-text-muted hover:text-navy transition-colors flex-col py-2">
+        <span class="material-symbols-outlined text-xl">call</span>
+        <span class="text-xs font-bold uppercase tracking-wider" style="font-size:10px;">Ara</span>
+    </a>
+    <a href="https://wa.me/905551234567" target="_blank"
+       class="flex flex-1 items-center justify-center gap-1.5 bg-[#25D366] text-white flex-col py-2">
+        <span class="material-symbols-outlined icon-filled text-xl">chat</span>
+        <span class="text-xs font-bold uppercase tracking-wider" style="font-size:10px;">WhatsApp</span>
+    </a>
+</nav>
+
+<!-- ===== DESKTOP FLOATING WhatsApp ===== -->
+<a href="https://wa.me/905551234567" target="_blank"
+   class="wa-btn hidden md:flex fixed bottom-8 right-8 z-50 items-center justify-center w-16 h-16 bg-[#25D366] text-white rounded-full shadow-xl hover:scale-110 transition-transform">
+    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        hamburgerIcon.textContent = mobileMenu.classList.contains('open') ? 'close' : 'menu';
+    });
+
+    // Scroll fade-in
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.15 });
+    fadeEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

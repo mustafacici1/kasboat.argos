@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fiyatlar | KAŞ YACHTING - Özel Tekne Turu Fiyatları</title>
+<meta name="description" content="Kaş özel tekne turu fiyatları. Yarım gün €350, tam gün €850'den başlayan fiyatlarla lüks Akdeniz deneyimi."/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    "navy": "#000917", "navy-mid": "#0d2137",
+                    "ocean": "#006b5f", "ocean-light": "#79f7e3",
+                    "coral": "#e75a3a", "sand": "#fef9f2", "sand-dark": "#f2ede6",
+                    "text-main": "#1d1c17", "text-muted": "#44474d", "border-soft": "#c4c6cd",
+                },
+                fontFamily: { "display": ["Bebas Neue", "sans-serif"], "body": ["Plus Jakarta Sans", "sans-serif"] },
+            }
+        }
+    }
+</script>
+<style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    #mobile-menu { transition: max-height 0.3s ease, opacity 0.3s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 400px; opacity: 1; }
+    .main-content { padding-bottom: 72px; }
+    @media (min-width: 768px) { .main-content { padding-bottom: 0; } }
+    .section-py { padding-top: 80px; padding-bottom: 80px; }
+    @media (min-width: 768px) { .section-py { padding-top: 120px; padding-bottom: 120px; } }
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; font-size: 24px; }
+    .icon-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    @keyframes wa-pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); } 70% { box-shadow: 0 0 0 14px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+    .wa-btn { animation: wa-pulse 2.5s ease infinite; }
+    .price-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .price-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,9,23,0.12); }
+</style>
+</head>
+<body class="bg-sand text-text-main min-h-screen flex flex-col">
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 w-full z-50 bg-sand/95 backdrop-blur-md border-b border-gray-200" style="height:72px;">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-between h-full">
+        <a href="index.html" class="font-display text-2xl tracking-widest text-navy uppercase hover:text-ocean transition-colors" style="font-family: 'Bebas Neue', sans-serif;">KAŞ YACHTING</a>
+        <div class="hidden md:flex items-center gap-7">
+            <a href="index.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Home</a>
+            <a href="tours.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Tours</a>
+            <a href="our_boat.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Our Boat</a>
+            <a href="gallery.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Gallery</a>
+            <a href="pricing.html" class="text-sm font-bold uppercase tracking-widest text-ocean border-b-2 border-ocean pb-0.5">Pricing</a>
+            <a href="reviews.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Reviews</a>
+            <a href="contact.html" class="text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Contact</a>
+        </div>
+        <div class="hidden md:flex items-center gap-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-text-muted">EN/TR/DE</span>
+            <a href="https://wa.me/905551234567" target="_blank" class="bg-coral text-white px-5 py-2.5 text-xs font-bold uppercase tracking-widest hover:bg-opacity-90 transition-all hover:scale-105 rounded-sm shadow-sm">WhatsApp</a>
+        </div>
+        <button id="menu-toggle" class="md:hidden p-2 text-navy focus:outline-none" aria-label="Menü">
+            <span id="hamburger-icon" class="material-symbols-outlined text-2xl">menu</span>
+        </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden bg-sand border-t border-gray-100">
+        <div class="px-5 py-4 flex flex-col gap-1">
+            <a href="index.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Home</a>
+            <a href="tours.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Tours</a>
+            <a href="our_boat.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Our Boat</a>
+            <a href="gallery.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Gallery</a>
+            <a href="pricing.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-ocean border-b border-gray-100">Pricing</a>
+            <a href="reviews.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean border-b border-gray-100 transition-colors">Reviews</a>
+            <a href="contact.html" class="py-2.5 text-sm font-bold uppercase tracking-widest text-text-main hover:text-ocean transition-colors">Contact</a>
+            <a href="https://wa.me/905551234567" target="_blank" class="mt-3 bg-coral text-white py-3 text-center text-sm font-bold uppercase tracking-widest rounded-sm">WhatsApp ile Rezervasyon Yap</a>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow flex flex-col main-content">
+
+    <!-- Hero -->
+    <header class="bg-navy py-20 md:py-32 px-5 md:px-10 text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-ocean-light mb-4 block">Şeffaf Fiyatlandırma</span>
+        <h1 class="font-display text-white uppercase mb-4" style="font-family:'Bebas Neue',sans-serif; font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1.05;">FİYATLAR</h1>
+        <p class="text-white/70 text-base md:text-lg max-w-xl mx-auto">Tüm fiyatlarımız tekne başınadır, kişi başı değildir. Gizli ücret yoktur.</p>
+    </header>
+
+    <!-- Pricing Cards -->
+    <section class="section-py px-5 md:px-10 max-w-7xl mx-auto w-full">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+
+            <!-- Sunset -->
+            <div class="fade-in price-card bg-white rounded-xl border border-gray-100 p-7 flex flex-col">
+                <div class="mb-5">
+                    <div class="w-10 h-10 bg-orange-50 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined icon-filled text-orange-400 text-xl">wb_twilight</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-navy uppercase" style="font-family:'Bebas Neue',sans-serif;">Gün Batımı</h3>
+                    <p class="text-sm text-text-muted mt-1">Romantik altın saat deneyimi.</p>
+                </div>
+                <div class="mb-6 flex-grow">
+                    <div class="font-display text-5xl text-navy mb-1" style="font-family:'Bebas Neue',sans-serif;">€350</div>
+                    <div class="text-xs text-text-muted uppercase tracking-widest">tekne başı / tur</div>
+                    <ul class="mt-5 space-y-2.5">
+                        <li class="flex items-start gap-2 text-sm text-text-main"><span class="material-symbols-outlined icon-filled text-ocean text-base mt-0.5">check_circle</span> 3 Saatlik Özel Tur</li>
+                        <li class="flex items-start gap-2 text-sm text-text-main"><span class="material-symbols-outlined icon-filled text-ocean text-base mt-0.5">check_circle</span> Şarap & Meyve Tabağı</li>
+                        <li class="flex items-start gap-2 text-sm text-text-main"><span class="material-symbols-outlined icon-filled text-ocean text-base mt-0.5">check_circle</span> Yakıt Dahil</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/905551234567" target="_blank" class="block text-center bg-navy text-white py-3 text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-navy-mid transition-colors">Rezerve Et</a>
+            </div>
+
+            <!-- Half Day -->
+            <div class="fade-in price-card bg-white rounded-xl border border-gray-100 p-7 flex flex-col">
+                <div class="mb-5">
+                    <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined icon-filled text-blue-500 text-xl">directions_boat</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-navy uppercase" style="font-family:'Bebas Neue',sans-serif;">Yarım Gün</h3>
+                    <p class="text-sm text-text-muted mt-1">Sabah veya öğleden sonra keşif.</p>
+                </div>
+                <div class="mb-6 flex-grow">
+                    <div class="font-display text-5xl text-navy mb-1" style="font-family:'Bebas Neue',sans-serif;">€450</div>
+                    <div class="text-xs text-text-muted uppercase tracking-widest">tekne başı / tur</div>
+                    <ul class="mt-5 space-y-2.5">
+                        <li class="flex items-start gap-2 text-sm text-text-main"><span class="material-symbols-outlined icon-filled text-ocean text-base mt-0.5">check_circle</span> 4 Saatlik Özel Tur</li>
+                        <li class="flex items-start gap-2 text-sm text-text-main"><span class="material-symbols-outlined icon-filled text-ocean text-base mt-0.5">check_circle</span> Hafif Atıştırmalıklar & İçecekler</li>
+                        <li class="flex items-start gap-2 text-sm text-text-main"><span class="material-symbols-outlined icon-filled text-ocean text-base mt-0.5">check_circle</span> Yakıt & Ekipman Dahil</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/905551234567" target="_blank" class="block text-center bg-navy text-white py-3 text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-navy-mid transition-colors">Rezerve Et</a>
+            </div>
+
+            <!-- Full Day - FEATURED -->
+            <div class="fade-in price-card bg-navy rounded-xl p-7 flex flex-col relative overflow-hidden">
+                <div class="absolute top-5 right-5 bg-coral text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">En Popüler</div>
+                <div class="mb-5">
+                    <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined icon-filled text-ocean-light text-xl">anchor</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-white uppercase" style="font-family:'Bebas Neue',sans-serif;">Tam Gün</h3>
+                    <p class="text-sm text-white/60 mt-1">Tam Akdeniz kaçamağı.</p>
+                </div>
+                <div class="mb-6 flex-grow">
+                    <div class="font-display text-5xl text-white mb-1" style="font-family:'Bebas Neue',sans-serif;">€850</div>
+                    <div class="text-xs text-white/50 uppercase tracking-widest">tekne başı / tur</div>
+                    <ul class="mt-5 space-y-2.5">
+                        <li class="flex items-start gap-2 text-sm text-white/80"><span class="material-symbols-outlined icon-filled text-ocean-light text-base mt-0.5">check_circle</span> 8 Saatlik Özel Tur (10:00–18:00)</li>
+                        <li class="flex items-start gap-2 text-sm text-white/80"><span class="material-symbols-outlined icon-filled text-ocean-light text-base mt-0.5">check_circle</span> Öğle Yemeği (Akdeniz Mutfağı)</li>
+                        <li class="flex items-start gap-2 text-sm text-white/80"><span class="material-symbols-outlined icon-filled text-ocean-light text-base mt-0.5">check_circle</span> SUP & Şnorkel Ekipmanı</li>
+                        <li class="flex items-start gap-2 text-sm text-white/80"><span class="material-symbols-outlined icon-filled text-ocean-light text-base mt-0.5">check_circle</span> Yakıt & Sigorta Dahil</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/905551234567" target="_blank" class="block text-center bg-coral text-white py-3 text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-opacity-90 transition-colors">Rezerve Et</a>
+            </div>
+
+            <!-- Multi Day -->
+            <div class="fade-in price-card bg-white rounded-xl border border-gray-100 p-7 flex flex-col">
+                <div class="mb-5">
+                    <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined icon-filled text-purple-500 text-xl">map</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-navy uppercase" style="font-family:'Bebas Neue',sans-serif;">Çok Günlük</h3>
+                    <p class="text-sm text-text-muted mt-1">Uzatılmış keşif turları.</p>
+                </div>
+                <div class="mb-6 flex-grow">
+                    <div class="font-display text-5xl text-navy mb-1" style="font-family:'Bebas Neue',sans-serif;">Özel</div>
+                    <div class="text-xs text-text-muted uppercase tracking-widest">kişiye özel fiyat</div>
+                    <ul class="mt-5 space-y-2.5">
+                        <li class="flex items-start gap-2 text-sm text-text-main"><span class="material-symbols-outlined icon-filled text-ocean text-base mt-0.5">check_circle</span> Kekova & Göcek Rotaları</li>
+                        <li class="flex items-start gap-2 text-sm text-text-main"><span class="material-symbols-outlined icon-filled text-ocean text-base mt-0.5">check_circle</span> Tam Pansiyon Seçenekleri</li>
+                        <li class="flex items-start gap-2 text-sm text-text-main"><span class="material-symbols-outlined icon-filled text-ocean text-base mt-0.5">check_circle</span> Kişiselleştirilmiş Güzergah</li>
+                    </ul>
+                </div>
+                <a href="contact.html" class="block text-center border border-navy text-navy py-3 text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-navy hover:text-white transition-colors">İletişime Geç</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Seasonal Table -->
+    <section class="bg-sand-dark px-5 md:px-10 py-16">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="font-display text-3xl md:text-4xl text-navy uppercase text-center mb-10 fade-in" style="font-family:'Bebas Neue',sans-serif;">Sezonluk Fiyatlandırma</h2>
+            <div class="overflow-x-auto rounded-xl border border-gray-100 bg-white fade-in">
+                <table class="w-full text-left border-collapse min-w-64">
+                    <thead>
+                        <tr class="bg-navy text-white text-xs font-bold uppercase tracking-widest">
+                            <th class="py-4 px-5">Tur Tipi</th>
+                            <th class="py-4 px-5">Düşük Sezon<br/><span class="text-white/50 font-normal normal-case tracking-normal">Nis, May, Eki</span></th>
+                            <th class="py-4 px-5">Orta Sezon<br/><span class="text-white/50 font-normal normal-case tracking-normal">Haz, Eyl</span></th>
+                            <th class="py-4 px-5">Yüksek Sezon<br/><span class="text-white/50 font-normal normal-case tracking-normal">Tem, Ağu</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm text-text-main divide-y divide-gray-50">
+                        <tr class="hover:bg-sand-dark transition-colors">
+                            <td class="py-4 px-5 font-bold">Gün Batımı</td>
+                            <td class="py-4 px-5">€250</td>
+                            <td class="py-4 px-5">€300</td>
+                            <td class="py-4 px-5 text-ocean font-bold">€350</td>
+                        </tr>
+                        <tr class="hover:bg-sand-dark transition-colors">
+                            <td class="py-4 px-5 font-bold">Yarım Gün</td>
+                            <td class="py-4 px-5">€350</td>
+                            <td class="py-4 px-5">€400</td>
+                            <td class="py-4 px-5 text-ocean font-bold">€450</td>
+                        </tr>
+                        <tr class="hover:bg-sand-dark transition-colors">
+                            <td class="py-4 px-5 font-bold">Tam Gün</td>
+                            <td class="py-4 px-5">€650</td>
+                            <td class="py-4 px-5">€750</td>
+                            <td class="py-4 px-5 text-ocean font-bold">€850</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-center text-xs text-text-muted mt-4">* Tüm fiyatlar tekne başınadır, kişi başı değildir. Maksimum 8 kişi.</p>
+        </div>
+    </section>
+
+    <!-- Policies -->
+    <section class="section-py px-5 md:px-10 max-w-7xl mx-auto w-full">
+        <h2 class="font-display text-3xl md:text-4xl text-navy uppercase text-center mb-12 fade-in" style="font-family:'Bebas Neue',sans-serif;">Kurallar & Politikalar</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="fade-in border-t-2 border-ocean pt-6">
+                <span class="material-symbols-outlined text-ocean text-3xl mb-4 block">calendar_today</span>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-navy mb-3">Rezervasyon</h4>
+                <p class="text-sm text-text-muted leading-relaxed">Kesin rezervasyon için %30 ön ödeme gerekmektedir. Kalan tutar tur günü nakit veya kart ile ödenebilir.</p>
+            </div>
+            <div class="fade-in border-t-2 border-coral pt-6">
+                <span class="material-symbols-outlined text-coral text-3xl mb-4 block">cancel</span>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-navy mb-3">İptal Politikası</h4>
+                <p class="text-sm text-text-muted leading-relaxed">7 gün öncesine kadar iptallerde ön ödeme iade edilir. Hava muhalefeti durumunda tur ertelenir veya tam iade yapılır.</p>
+            </div>
+            <div class="fade-in border-t-2 border-navy pt-6">
+                <span class="material-symbols-outlined text-navy text-3xl mb-4 block">payments</span>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-navy mb-3">Ödeme</h4>
+                <p class="text-sm text-text-muted leading-relaxed">Fiyatlarımıza KDV dahildir. Nakit (EUR/TRY) ve kredi kartı kabul edilir. Döviz kuru TCMB kuruna göre hesaplanır.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-navy section-py px-5 md:px-10 text-center">
+        <h2 class="font-display text-4xl md:text-5xl text-white uppercase mb-4 fade-in" style="font-family:'Bebas Neue',sans-serif;">Maceranız Sizi Bekliyor</h2>
+        <p class="text-white/70 text-base max-w-xl mx-auto mb-8 fade-in">Hemen WhatsApp üzerinden müsaitlik durumunu öğrenin ve yerinizi ayırtın.</p>
+        <a href="https://wa.me/905551234567" target="_blank"
+           class="inline-flex items-center gap-2 bg-[#25D366] text-white px-8 py-4 text-sm font-bold uppercase tracking-widest rounded-sm hover:bg-opacity-90 transition-all hover:scale-105 shadow-lg fade-in">
+            WhatsApp ile Rezervasyon
+        </a>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-navy/95 text-white py-12 pb-24 md:pb-12">
+    <div class="max-w-7xl mx-auto px-5 md:px-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <div>
+                <div class="font-display text-2xl tracking-widest uppercase mb-3" style="font-family:'Bebas Neue',sans-serif;">KAŞ YACHTING</div>
+                <p class="text-white/50 text-sm leading-relaxed">Kaş Marina'dan kalkışla Akdeniz'in eşsiz koylarını keşfedin.</p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-white/50 mb-4">Sayfalar</h4>
+                <div class="flex flex-col gap-2">
+                    <a href="tours.html" class="text-sm text-white/70 hover:text-white transition-colors">Turlarımız</a>
+                    <a href="our_boat.html" class="text-sm text-white/70 hover:text-white transition-colors">Teknemiz</a>
+                    <a href="pricing.html" class="text-sm text-white/70 hover:text-white transition-colors">Fiyatlar</a>
+                    <a href="contact.html" class="text-sm text-white/70 hover:text-white transition-colors">İletişim</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-white/50 mb-4">Yasal</h4>
+                <div class="flex flex-col gap-2">
+                    <a href="#" class="text-sm text-white/70 hover:text-white transition-colors">Gizlilik Politikası</a>
+                    <a href="#" class="text-sm text-white/70 hover:text-white transition-colors">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10 pt-6 text-center text-xs text-white/30 uppercase tracking-widest">
+            © 2024 KAŞ YACHTING. Luxury Mediterranean Charters.
+        </div>
+    </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="fixed bottom-0 w-full z-50 flex md:hidden bg-white border-t border-gray-200 shadow-lg" style="height:64px;">
+    <a href="tel:+905551234567" class="flex flex-1 items-center justify-center gap-1 text-text-muted hover:text-navy transition-colors flex-col py-2">
+        <span class="material-symbols-outlined text-xl">call</span>
+        <span class="font-bold uppercase tracking-wider" style="font-size:10px;">Ara</span>
+    </a>
+    <a href="https://wa.me/905551234567" target="_blank" class="flex flex-1 items-center justify-center gap-1 bg-[#25D366] text-white flex-col py-2">
+        <span class="material-symbols-outlined icon-filled text-xl">chat</span>
+        <span class="font-bold uppercase tracking-wider" style="font-size:10px;">WhatsApp</span>
+    </a>
+</nav>
+
+<a href="https://wa.me/905551234567" target="_blank"
+   class="wa-btn hidden md:flex fixed bottom-8 right-8 z-50 items-center justify-center w-16 h-16 bg-[#25D366] text-white rounded-full shadow-xl hover:scale-110 transition-transform">
+    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        hamburgerIcon.textContent = mobileMenu.classList.contains('open') ? 'close' : 'menu';
+    });
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    fadeEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
